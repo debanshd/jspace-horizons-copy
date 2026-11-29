@@ -46,3 +46,32 @@ earlier run on 219 of 220 items (32.8 against 33.0), so the two runs are compara
 
 `verdicts3.json`: jeeva - Neuronpedia = +4.9 points [1.8, 8.1], so **as good as Neuronpedia's J-lens**, in fact above it. jeeva - J++
 = -10.9 [-16.3, -5.9]. jeeva maps into block 30 rather than the last block, and its prompt count is unknown.
+
+# Experiment 4: the lenses' readouts on the 50% model's failures (29 Nov 2026, one RTX A6000, `out4/`)
+
+The 245 readout items the 50% checkpoint answers wrongly in its recorded grading (multihop 79, multilingual 91, poetry 75), all
+scoreable, read on the 50% model. Beside each item is the 100% model's recorded correctness on the same item and prompt: it gets 43
+of them right (multihop 10, multilingual 22, poetry 11). Per item and lens, in `out4/olmo-3-7b-50pct/failures_by_item.csv`: the best
+rank of the intermediate, its layer, hit@1 and hit@10, the 100% correctness, and a flag for the 9 items in the 100% lens's fitting
+split. `failures_summary.csv` has every group in both modes.
+
+Filtered recall@10 (% of items whose intermediate reaches the top 10 at some read layer):
+
+| lens | all 245 | multihop | multilingual | poetry | 100% wrong too (202) | 100% right (43) |
+|---|---|---|---|---|---|---|
+| logit | 23.9 | 36.7 | 30.4 | 2.7 | 22.6 | 30.4 |
+| native 50% J++ | 25.4 | 44.3 | 22.3 | 9.3 | 24.8 | 28.3 |
+| V0: 100% lens as is | 24.5 | 43.0 | 25.2 | 4.0 | 22.6 | 33.3 |
+| V1: least squares | 27.0 | 48.5 | 27.2 | 4.0 | 25.5 | 33.7 |
+| V2: output side only | 28.6 | 44.3 | 32.0 | 8.0 | 27.0 | 36.2 |
+| V3: input side only | 21.4 | 39.2 | 22.5 | 1.3 | 20.2 | 27.3 |
+| P1: rotation | 26.3 | 44.3 | 30.0 | 2.7 | 24.1 | 36.2 |
+| P2: output rotation only | 26.0 | 41.8 | 29.4 | 5.3 | 24.6 | 32.8 |
+| P3: input rotation only | 23.0 | 39.2 | 24.6 | 4.0 | 21.6 | 29.7 |
+
+Reading it, without verdicts (RULE4.md set none):
+- Even where the 50% model answers wrongly, every lens finds the intermediate in the top 10 on about a quarter of the items. This
+  holds most on multihop (37 to 49%) and hardly on poetry (1 to 9%).
+- Every lens reads the intermediate more often on the 43 items the 100% model gets right than on the 202 it also fails, by 3.5 to
+  12 points. The 43 are few, so these differences are rough.
+- The transported lenses keep the order they had on the 50% model's correct items: V2 and V1 above the native lens, V3 and P3 below.
