@@ -45,6 +45,8 @@ def main() -> None:
         "cloudType": "SECURE", "containerDiskInGb": 30, "imageName": IMAGE, "ports": "8888/http", "volumeMountPath": "/workspace",
         "networkVolumeId": args.volume, "dataCenterId": args.dc, "env": [{"key": "JUPYTER_PASSWORD", "value": token}],
     }  # fmt: skip
+    if args.volume in (None, "none"):  # no CPU pod could mount the volume: everything on a larger container disk instead
+        common = {k: v for k, v in common.items() if k not in ("networkVolumeId", "volumeMountPath")} | {"containerDiskInGb": 90}
     if args.cmd == "gpu":
         q = "mutation($i: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $i) { id costPerHr machine { gpuDisplayName } } }"
         last = None

@@ -44,3 +44,11 @@ The volume moved to EU-NL-1 (`9i7y3gnyb7`). The first, in CA-MTL-1, was deleted:
 offers no volumes. The GPU is therefore an L40S, not an A40, for both the recording and the final scoring. The recording on the A40
 gave npV0 30.04 and the logit lens 28.38 filtered recall@10 on the held-out items, with 0 of 3,290 ranks differing from the
 harness, and it is redone on the L40S. Nothing else changes.
+
+## Amendment 2, 30 Nov, before any score of the writer's edits
+
+No CPU pod could mount the volume in EU-NL-1 at any size, though CPU pods without one were free. The CPU pod therefore has no volume:
+it gets its own copy of the harness, the checkpoints and the converted lens, and the GPU-recorded residuals, splits and practice
+file are copied to it from the volume (`cpu_setup7.sh`). The writer's patch goes back to the volume for the final scoring on the
+L40S. The L40S recording gave npV0 30.30 and the logit lens 28.12 on the held-out items, with 0 of 3,290 ranks differing from the
+harness.
