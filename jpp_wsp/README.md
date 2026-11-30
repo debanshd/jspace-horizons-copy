@@ -28,3 +28,11 @@ python jpp_wsp/pod.py create && python jpp_wsp/pod.py start --pr18 <jpp_evals at
 python jpp_wsp/pod.py status; python jpp_wsp/pod.py fetch --dest jpp_wsp/out; python jpp_wsp/pod.py terminate
 python jpp_wsp/verdicts.py --out jpp_wsp/out/olmo-3-7b-50pct --stamp100 <olmo7b_jpp_n64_stamp.json> --primary wspV1_jpp_n64 --name verdicts1.json
 ```
+
+## How pods are used (the user's standing instruction, 30 Nov 2026)
+
+- Writer runs (experiment 6 onward): the writer's kernel and its edits live on a CPU-only pod, with the lens, the checkpoints and the
+  edits on a RunPod network volume. A GPU pod in the same data center mounts that volume only to run evals: the one-time residual
+  recording, and the final scoring. Practice and validation passes in between are scored on CPU from the recorded residuals. The
+  official numbers come from the GPU, because CPU arithmetic can shift a few ranks.
+- Plain evals use a 48 GB card (RTX A6000 or A40) rather than an H200, and every pod is terminated as soon as its outputs are fetched.
