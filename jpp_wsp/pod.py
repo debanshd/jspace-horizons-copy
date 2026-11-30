@@ -99,6 +99,7 @@ def main() -> None:
     ap.add_argument("cmd", choices=["create", "start", "status", "fetch", "terminate"])
     ap.add_argument("--state", type=Path, default=Path(os.environ.get("WSP_STATE", "wsp_pod_state.json")))
     ap.add_argument("--gpu", default="NVIDIA H200")
+    ap.add_argument("--disk", type=int, default=50, help="container disk, GB")
     ap.add_argument("--dest", type=Path)
     ap.add_argument("--pr18", type=Path, help="a checkout of jpp_evals/ at PR 18's 3d8ccd6")
     ap.add_argument("--urls", type=Path, help="JSON {file name: [hf path, revision] in the private repo, or a public URL}")
@@ -113,7 +114,7 @@ def main() -> None:
             "cloudType": "SECURE",
             "gpuCount": 1,
             "volumeInGb": 100,
-            "containerDiskInGb": 50,
+            "containerDiskInGb": args.disk,
             "gpuTypeId": args.gpu,
             "name": "jspace-olmo-wsp2",
             "imageName": IMAGE,
