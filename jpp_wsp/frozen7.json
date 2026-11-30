@@ -1,0 +1,15 @@
+{
+ "note": "experiment 7 (RULE7.md): the writer's patch, frozen before it was scored on the held-out items; the patch is npV0 with these edited layers",
+ "sha256": {
+  "npW_jlens.pt": "8d0050c0a166c16789ee71883eb23b236254a3cae326ea1514e8e446396b0823"
+ },
+ "edits_sha256": {
+  "lens.J.12.pt": "7f4da57301e4165b0c875b026af37cac51d88834cb88f9f78484c34eb966b06b",
+  "lens.J.16.pt": "e2f60c019282c2911020be522fff7c364d284a7d3e6f8b7de787183c7c93f4eb",
+  "lens.J.20.pt": "c567cdf24a850030eced7e242cf36d0d66789a09d0ef59d22ee2a117dc684019",
+  "lens.J.24.pt": "70735c3c09904e7401fb4259e2800b8e148247138f0e9002212d10b3db8af902",
+  "lens.J.28.pt": "41aef83f50e0b61f9a321555e6b60a92b9a0355737c549b56d588e95620248b0",
+  "lens.J.4.pt": "935436fe8789ce804df25632cb5ec9b489ea8f5159f70b8a60fcd559882e1b8e",
+  "lens.J.8.pt": "1df5a17450872093167bff2224b5f5f8f770b5dfb8811897400f3f9fac8ea657"
+ }
+}
