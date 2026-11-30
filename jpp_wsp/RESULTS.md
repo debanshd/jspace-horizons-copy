@@ -141,3 +141,33 @@ lens. Two further points to keep in mind:
 - The writer chose among its candidates on the validation set (eight validation passes). Its validation gain (+27.7) is therefore
   optimistic, and the held-out +17.7 is the honest figure.
 - Typo and association items are not graded, so the practice file labels them `model_answers_correctly: true`.
+
+# Experiment 7: the writer recipe on Neuronpedia's OLMo 3 7B J-lens (30 Nov 2026, CPU pod for the writer, L40S for evals, `out7/`)
+
+The writer worked for 73 turns (25 forward passes, 47 Python runs) on a CPU-only pod, at $7.65 of writer calls. The GPU steps ran on
+an L40S with the network volume: the one-time recording of residuals (0 of 3,290 ranks differ from the harness), and the final
+scoring. Pods cost about $2.40 in all, of which about $1.60 was the CPU pod. The CPU scorer moved 126 of 3,290 ranks but none of
+the recall figures. The patch edits the seven read layers; its rebuilt file matches the frozen edits exactly (amendment 3). On the
+198 held-out items the logit lens agrees with the earlier H200 run on every item.
+
+| lens | filtered r@10 | filtered r@1 | full r@10 | probe-swap top-1 (this run) |
+|---|---|---|---|---|
+| logit | 28.1 | 8.9 | 28.1 | 9.1 (4/44) |
+| npV0: Neuronpedia's 100% J-lens as is | 30.3 | 10.3 | 29.4 | 40.9 (18/44) |
+| fitted 50% J++ (earlier run) | 39.5 | 21.2 | 38.9 | |
+| V0: the 100% J++ lens as is (earlier run) | 36.1 | 17.2 | 34.7 | |
+| **npW: the writer's patch** | **45.7** | 20.9 | 42.7 | 40.9 (18/44) |
+| for reference: experiment 6's patch of the J++ lens | 53.8 | 29.0 | 52.4 | |
+
+`verdicts7.json`:
+- npW − npV0 = +15.4 [9.8, 21.3]: **the writer's edit helps**.
+- npW − fitted 50% J++ lens = +6.2 [−0.5, 13.2]: **matches the fitted lens**, and the point estimate is above it.
+- Without a verdict: npW − V2 = −3.4 [−10.9, 4.0] and npW − V1 = −0.5. Probe-swap is unchanged, 18 of 44 in both.
+
+The edit is made the same way as experiment 6's, per the writer's summary (`out7/transcript.jsonl`, `writer_notes.md`):
+- A partial output-head map derived from the weights. It gained +2.4 ± 1.0 on validation.
+- A low-rank correction fitted in closed form on the practice items' labels, which carries most of the gain.
+- Different early layers weighted toward different intermediates.
+
+So, as in experiment 6, most of the gain is fitting the readout to the eval's labels on the 50% model, not transporting the lens.
+Starting from the plain J-lens, the patch ends 8 points below experiment 6's, which started from the J++ lens.
