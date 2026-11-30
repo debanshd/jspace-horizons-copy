@@ -1,0 +1,138 @@
+{
+ "filtered_macro_r@1": {
+  "j50V0_jpp_n64": 21.77,
+  "j50W_jpp_n64": 38.25,
+  "jeeva_Jall_main": 16.23,
+  "logit": 12.44,
+  "logit_100pct_run": 12.44,
+  "logit_exp3_run": 12.44,
+  "np_olmo-3-7b_jlens": 13.89,
+  "olmo7b_jpp_n64": 27.43
+ },
+ "filtered_macro_r@10": {
+  "j50V0_jpp_n64": 42.42,
+  "j50W_jpp_n64": 61.21,
+  "jeeva_Jall_main": 42.5,
+  "logit": 33.03,
+  "logit_100pct_run": 33.03,
+  "logit_exp3_run": 32.77,
+  "np_olmo-3-7b_jlens": 37.55,
+  "olmo7b_jpp_n64": 53.42
+ },
+ "full_macro_r@1": {
+  "j50V0_jpp_n64": 20.48,
+  "j50W_jpp_n64": 36.95,
+  "jeeva_Jall_main": 15.57,
+  "logit": 12.44,
+  "logit_100pct_run": 12.44,
+  "logit_exp3_run": 12.44,
+  "np_olmo-3-7b_jlens": 12.5,
+  "olmo7b_jpp_n64": 24.18
+ },
+ "full_macro_r@10": {
+  "j50V0_jpp_n64": 41.04,
+  "j50W_jpp_n64": 61.21,
+  "jeeva_Jall_main": 40.98,
+  "logit": 32.77,
+  "logit_100pct_run": 32.77,
+  "logit_exp3_run": 32.77,
+  "np_olmo-3-7b_jlens": 32.95,
+  "olmo7b_jpp_n64": 45.9
+ },
+ "n_items": {
+  "multihop": 17,
+  "multilingual": 29,
+  "typo": 77,
+  "association": 77,
+  "poetry": 20
+ },
+ "logit_item_agreement_100pct_run": 1.0,
+ "logit_item_agreement_exp3_run": 0.9954545454545455,
+ "patch_minus_j50V0": [
+  18.793331752763798,
+  13.7160430002722,
+  24.15578159163351
+ ],
+ "patch_minus_target": [
+  7.789889623561031,
+  1.5404184557835638,
+  13.802809023295833
+ ],
+ "verdict_1": "the writer's edit helps",
+ "verdict_2": "matches the fitted 100% lens",
+ "patch_minus_np_olmo-3-7b_jlens": [
+  23.660124864993016,
+  17.291546806810505,
+  29.63409134813799
+ ],
+ "patch_minus_jeeva_Jall_main": [
+  18.7114758128957,
+  13.226521956745081,
+  24.140724252083277
+ ],
+ "unseen_n_items": {
+  "multihop": 16,
+  "multilingual": 26,
+  "typo": 64,
+  "association": 77,
+  "poetry": 19
+ },
+ "unseen_filtered_macro_r@10": {
+  "j50V0_jpp_n64": 42.04,
+  "j50W_jpp_n64": 60.88,
+  "jeeva_Jall_main": 41.97,
+  "logit": 32.26,
+  "logit_100pct_run": 32.26,
+  "logit_exp3_run": 32.0,
+  "np_olmo-3-7b_jlens": 36.85,
+  "olmo7b_jpp_n64": 54.14
+ },
+ "unseen_patch_minus_j50V0": [
+  18.84331677094834,
+  13.100030452004141,
+  24.445044128021095
+ ],
+ "unseen_patch_minus_target": [
+  6.735320600452162,
+  0.11786774081181146,
+  12.58846676897663
+ ],
+ "unseen_verdict_1": "the writer's edit helps",
+ "unseen_verdict_2": "matches the fitted 100% lens",
+ "unseen_patch_minus_np_olmo-3-7b_jlens": [
+  24.025530390661963,
+  17.473407486154194,
+  30.888908514730886
+ ],
+ "unseen_patch_minus_jeeva_Jall_main": [
+  18.908290174737537,
+  12.895420232180097,
+  24.955897720700342
+ ],
+ "probe_swap": [
+  {
+   "lens": "j50V0_jpp_n64",
+   "scale": 1.0,
+   "top1_hits": 20,
+   "top1_trials": 43,
+   "top1_rate": 0.46511627906976744,
+   "top5_rate": 0.6774193548387096
+  },
+  {
+   "lens": "j50W_jpp_n64",
+   "scale": 1.0,
+   "top1_hits": 22,
+   "top1_trials": 43,
+   "top1_rate": 0.5116279069767442,
+   "top5_rate": 0.7419354838709677
+  },
+  {
+   "lens": "logit",
+   "scale": 2.0,
+   "top1_hits": 7,
+   "top1_trials": 43,
+   "top1_rate": 0.16279069767441862,
+   "top5_rate": 0.5483870967741935
+  }
+ ]
+}

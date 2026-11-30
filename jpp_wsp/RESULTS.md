@@ -171,3 +171,36 @@ The edit is made the same way as experiment 6's, per the writer's summary (`out7
 
 So, as in experiment 6, most of the gain is fitting the readout to the eval's labels on the 50% model, not transporting the lens.
 Starting from the plain J-lens, the patch ends 8 points below experiment 6's, which started from the J++ lens.
+
+# Experiment 8: the writer recipe in reverse, from the 50% J++ lens to the released model (30 Nov 2026, CPU writer, L40S evals, `out8/`)
+
+The writer worked for 75 turns (25 forward passes, 49 Python runs) on a CPU-only pod, at $8.82 of writer calls. Pods cost about
+$2.20 in all. The L40S recording reproduced the harness exactly (0 of 4,228 ranks differ). The rebuilt patch matched its frozen
+sha256 byte for byte. The scoring used the released model's 220 held-out items, and the logit lens agrees with the 100% fit's run on
+every item.
+
+| lens, on the released model | filtered r@10 | filtered r@1 | full r@10 | probe-swap top-1 (this run) |
+|---|---|---|---|---|
+| logit | 33.0 | 12.4 | 32.8 | 16.3 (7/43) |
+| Neuronpedia J-lens (100% fit's run) | 37.6 | 13.9 | 33.0 | 39.5 (that run) |
+| jeeva J-lens (experiment 3) | 42.5 | 16.2 | 41.0 | 44.2 (that run) |
+| j50V0: the 50% J++ lens as is | 42.4 | 21.8 | 41.0 | 46.5 (20/43) |
+| fitted 100% J++ lens, the target (100% fit's run) | 53.4 | 27.4 | 45.9 | 53.5 (that run) |
+| **j50W: the writer's patch** | **61.2** | **38.3** | **61.2** | **51.2 (22/43)** |
+
+`verdicts8.json`:
+- j50W − j50V0 = +18.8 [13.7, 24.2]: **the writer's edit helps**.
+- j50W − fitted 100% J++ lens = +7.8 [1.5, 13.8]: **matches the fitted lens**, and is above it with the interval clear of 0.
+- The same holds on the 202 held-out items that the 50% lens's expert weights never saw: +18.8 and +6.7 [0.1, 12.6].
+- Without a verdict: j50W is 23.7 points above Neuronpedia's J-lens and 18.7 above jeeva's, and probe-swap rises slightly
+  (22/43 against 20/43).
+
+The writer's account (`out8/transcript.jsonl`, `writer_notes.md`):
+- An output rotation derived from the weights, aligning the two checkpoints' effective unembeddings. In this direction it helped on
+  its own: validation 37.5 → 42.3.
+- Closed-form ridge corrections of rank at most 202, fitted on the practice items' labels, at layers 8 to 24.
+- A lexical decoder at layer 4, derived from the weights.
+- Rotation only at layer 28.
+
+As in experiments 6 and 7, the large gain comes from fitting to the eval's labels on the target model. The patch outscores the lens
+fitted on that model because it is tuned to these five tasks, not because it is a better lens in general.
