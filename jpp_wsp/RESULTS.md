@@ -106,3 +106,38 @@ logit lens agrees with the earlier run on 197 of 198 items (28.4 against 28.1).
   - The block-31 output map, the variant added for this lens, hurts (34.4).
   - Probe-swap top-1 is 30 to 40% for every jeeva lens. This run counts 43 trials against 41 in experiments 1 and 2, so its swap
     numbers are not comparable across the two runs.
+
+# Experiment 6: a writer model edits the J++ lens, after the dspy-wsp recipe (30 Nov 2026, one RTX A6000, `out6/`)
+
+The writer, `openai/gpt-6-astra` with reasoning at "max" through OpenRouter, worked in the pod's kernel for 74 turns: 25 forward
+passes, 48 Python runs, $12.53 of writer calls, plus about $1.60 of pod time. The forward-pass server reproduced the harness exactly
+(0 of 3,290 ranks differ). Its patch edits the seven read layers only, and was frozen (`frozen6.json`) before this one scoring on
+the 198 held-out items, which the writer never saw. V0 scores identically in this run and the earlier one (all 198 items agree).
+
+| lens | filtered r@10 | filtered r@1 | full r@10 | probe-swap top-1 (this run) |
+|---|---|---|---|---|
+| logit | 28.4 | 8.9 | 28.4 | 9.3 |
+| V0: the 100% lens as is | 36.1 | 17.2 | 34.7 | 51.2 (22/43) |
+| fitted 50% J++ (earlier run) | 39.5 | 21.2 | 38.9 | |
+| V1 / V2 (experiment 1, earlier run) | 46.2 / 49.1 | 26.6 / 22.5 | 43.5 / 47.0 | |
+| **wspW: the writer's patch** | **53.8** | **29.0** | **52.4** | **53.5 (23/43)** |
+
+`verdicts6.json`:
+- patch − V0 = +17.7 [10.3, 25.5]: **the writer's edit helps**.
+- patch − fitted 50% lens = +14.3 [6.5, 22.5]: **matches the fitted lens**, and in fact scores above it.
+- Without a verdict: patch − V2 = +4.7 [−2.6, 12.3] and patch − V1 = +7.6 [−0.3, 15.7]. Probe-swap does not drop: 23 of 43,
+  against 22 for V0. In experiments 1 and 2 the edits lost steering.
+
+What the patch is, per the writer's summary (`out6/transcript.jsonl`, `writer_notes.md`):
+- A partial output-head transport derived from the weights (the idea of experiment 1's A). On its own it gained only +1.0 ± 2.1 on
+  validation.
+- A low-rank "semantic" correction, fitted in closed form (task-balanced ridge regression) from the practice residuals to their
+  intermediate words. This carries nearly all of the gain.
+- A small embedding-based correction at layers 20 to 28.
+
+So most of the improvement comes from fitting the readout to the eval's own kind of labels on the 50% model (practice: 32.6 → 97.5,
+fitted), within the rule's closed-form allowance. It is closer to training a probe for these five tasks than to transporting the
+lens. Two further points to keep in mind:
+- The writer chose among its candidates on the validation set (eight validation passes). Its validation gain (+27.7) is therefore
+  optimistic, and the held-out +17.7 is the honest figure.
+- Typo and association items are not graded, so the practice file labels them `model_answers_correctly: true`.
