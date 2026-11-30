@@ -33,6 +33,8 @@ def main() -> None:
     ap.add_argument("--correctness", type=Path, required=True, help="the 50% fit's model_correctness.csv")
     args = ap.parse_args()
     sys.path.insert(0, str(args.jpp_evals))
+    # the checkout's scripts/ (jpp_cli.py) explicitly: run_cli adds it on import, but the import sorter puts jpp_cli first
+    sys.path.insert(0, str(Path.cwd() / "scripts"))
     import jpp_cli  # noqa: E402
     import pandas as pd  # noqa: E402
     import run_cli  # noqa: E402  (puts the checkout's scripts/ on the path)
