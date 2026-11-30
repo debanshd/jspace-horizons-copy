@@ -10,7 +10,7 @@ Written 30 Nov 2026, before the run.
   prompts, with no experts and no fitted weights. `convert_np.py` rewrites it in the harness's lens format, as float32, with the
   matrices unchanged. Called npV0.
 - **The writer's prompt**: experiment 6's, with only the paragraph describing the lens changed to this one (`task_prompt7.txt`).
-- **Pods, after the user's standing instruction** (README): one RunPod network volume in EU-SE-1 holds everything. A GPU pod (A40)
+- **Pods, after the user's standing instruction** (README): one RunPod network volume holds everything (created in CA-MTL-1, `z3ofr7msgo`, since EU-SE-1 offers none). A GPU pod (A40)
   records the 50% model's residuals once and checks the scorer against the harness. A CPU-only pod runs the writer's kernel and
   scores its practice and validation passes on CPU from those residuals. A GPU pod does the final scoring.
 - **Spending** stops at $30 of writer calls (the OpenRouter key's limit leaves about $37).
