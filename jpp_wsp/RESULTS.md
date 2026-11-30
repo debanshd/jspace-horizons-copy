@@ -75,3 +75,34 @@ Reading it, without verdicts (RULE4.md set none):
 - Every lens reads the intermediate more often on the 43 items the 100% model gets right than on the 202 it also fails, by 3.5 to
   12 points. The 43 are few, so these differences are rough.
 - The transported lenses keep the order they had on the 50% model's correct items: V2 and V1 above the native lens, V3 and P3 below.
+
+# Experiment 5: experiments 1 and 2 repeated on jeeva2812's J-lens (30 Nov 2026, one RTX A6000, `out5/`)
+
+The 50% model's 198 held-out items, the same as experiments 1 and 2. Their lenses come from that earlier run's per-item ranks. The
+logit lens agrees with the earlier run on 197 of 198 items (28.4 against 28.1).
+
+| lens | filtered r@10 | full r@10 |
+|---|---|---|
+| logit | 28.4 | 28.4 |
+| fitted 50% J++ (earlier run) | 39.5 | 38.9 |
+| jvL0: jeeva's 100% lens unedited | 36.4 | 35.9 |
+| **jvL1: least squares** | **38.7** | 38.1 |
+| jvL2: output side only | 40.0 | 39.0 |
+| jvL3: input side only | 38.1 | 38.1 |
+| jvL4: output map from block 31 and the head | 34.4 | 34.4 |
+| jvL5: that map, output side only | 35.8 | 35.3 |
+| **jvR1: rotations** | **37.5** | 36.9 |
+| jvR2: output rotation only | 38.2 | 38.0 |
+| jvR3: input rotation only | 37.1 | 36.4 |
+| for reference, from the J++ source: V0 / V1 / V2 / P1 | 36.1 / 46.2 / 49.1 / 40.8 | |
+
+`verdicts5.json`:
+- jvL1 - jvL0 = +2.2 [-2.2, 7.0]: **the edit does not help** (the interval includes 0). jvL1 - fitted lens = -0.9 [-4.8, 3.3]:
+  **matches the fitted lens**.
+- jvR1 - jvL0 = +1.0 [-2.7, 5.8]: **does not help**. jvR1 - fitted lens = -2.1: **does not match** (just past the 2-point margin).
+- Without a verdict:
+  - Unedited, jeeva's lens already transfers about as well as the J++ lens does (36.4 against 36.1).
+  - The edits add far less to it (+1 to +4 points) than to the J++ lens (+5 to +13).
+  - The block-31 output map, the variant added for this lens, hurts (34.4).
+  - Probe-swap top-1 is 30 to 40% for every jeeva lens. This run counts 43 trials against 41 in experiments 1 and 2, so its swap
+    numbers are not comparable across the two runs.
