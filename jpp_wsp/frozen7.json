@@ -11,5 +11,10 @@
   "lens.J.28.pt": "41aef83f50e0b61f9a321555e6b60a92b9a0355737c549b56d588e95620248b0",
   "lens.J.4.pt": "935436fe8789ce804df25632cb5ec9b489ea8f5159f70b8a60fcd559882e1b8e",
   "lens.J.8.pt": "1df5a17450872093167bff2224b5f5f8f770b5dfb8811897400f3f9fac8ea657"
+ },
+ "rebuilt_on_gpu": {
+  "npW_jlens.pt": "c1ffc5f4fb3cac0eabe6eb71422a9ec9ecb480fdc7d73e4702efe859e994ffd8",
+  "matrices_content_sha256": "4ae6b1a6f141913c1da4c53fd3d30dddc79f833c1ef9a4a75e76a1df7fef4f1d",
+  "note": "differs from the frozen file only in config.creation_time (RULE7.md, amendment 3)"
  }
 }
