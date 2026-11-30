@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from pod import Jupyter, signed  # noqa: E402
 
-EDITS_REVISION = "REV"  # wsp/j50_writer_edits on debanshd/jspace-omni-jpp-runs, set once the edits are uploaded
+EDITS_REVISION = "4fc0389e8fe5bc1b37ab677591dae3e8aa3a5320"  # wsp/j50_writer_edits on debanshd/jspace-omni-jpp-runs
 R = "workspace/wsp8"
 RUN = r"""set -e
 cd /workspace/wsp8
