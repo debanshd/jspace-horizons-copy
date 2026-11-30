@@ -58,7 +58,7 @@ def main() -> None:
              f"{R}/code/wsp7/finalize.py": (HERE / "finalize.py").read_bytes(), f"{R}/code/wsp7/final7.sh": (HERE / "final7.sh").read_bytes(),
              f"{R}/code/wsp7/final_run7.sh": RUN.encode()}  # fmt: skip
     for remote, data in files.items():
-        for i in range(5):
+        for _attempt in range(5):
             try:
                 jp.put_file(remote, data)
                 break
