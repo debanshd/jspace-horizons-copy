@@ -52,3 +52,12 @@ it gets its own copy of the harness, the checkpoints and the converted lens, and
 file are copied to it from the volume (`cpu_setup7.sh`). The writer's patch goes back to the volume for the final scoring on the
 L40S. The L40S recording gave npV0 30.30 and the logit lens 28.12 on the held-out items, with 0 of 3,290 ranks differing from the
 harness.
+
+## Amendment 3, 30 Nov, before any score of the writer's edits
+
+The patch rebuilt on the GPU pod has sha256 `c1ffc5f4…994ffd8`, not the frozen `8d0050c0…6b0823`. The only difference is the
+`creation_time` the harness writes into a lens file's config: npV0 was converted separately on the CPU pod and on the GPU pod.
+On the GPU pod it was checked (`check_content.py`) that npV0's matrices equal the pinned Neuronpedia source widened to float32, and
+that the patch's matrices equal that source with the seven frozen edits (each matching `edits_sha256` in `frozen7.json`). The
+matrices' content sha256 is `4ae6b1a6…7fef4f1d`. The scoring proceeds on the rebuilt file, its byte hash recorded in place of the
+frozen one.
