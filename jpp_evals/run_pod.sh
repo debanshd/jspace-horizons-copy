@@ -43,6 +43,8 @@ if [ "${FIT:-0}" = 1 ]; then
   if [ ${#KEYS[@]} -eq 0 ]; then KEYS=(qwen2.5-omni-7b); fi
   FIT_ARGS=(--converge)
   if [ -n "${FIT_PROMPTS:-}" ]; then FIT_ARGS=(--num-prompts "$FIT_PROMPTS"); fi
+  # LENS=j fits a plain J-lens from scratch instead (the standard backward pass, pooled), e.g. for OLMo at 100% and 50%
+  if [ "${LENS:-jpp}" = j ]; then FIT_ARGS+=(--lens j); fi
   uv run python "$HERE/fit_lenses.py" --fits "$WORK/fits" "${FIT_ARGS[@]}" "${KEYS[@]}" 2>&1 | tee -a "$WORK/fit_lenses.log"
   uv run python "$HERE/run_all.py" --out "$WORK/out_fits" --fits "$WORK/fits" "${PRUNE_FLAG[@]}" "${KEYS[@]}" 2>&1 | tee -a "$WORK/run_all.log"
   # The tables, logs and expert weights; the lens files (1.4 GB each) stay in $WORK/fits.

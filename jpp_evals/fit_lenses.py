@@ -9,6 +9,10 @@ with; the settings differ where noted:
 - expert Jacobian sums through the LRP backward pass ("rlens" rules), 128 tokens per prompt, the first 16 positions skipped
   (fit-shard), merged into the expert Jacobians (merge-experts);
 - the R-lens: the pooled Jacobian of that fit, all experts together (merge-experts --pooled-lens-out);
+- --lens j instead fits a plain J-lens from scratch: the same sums with the standard backward pass (lrp_mode "none") pooled over
+  every expert, the average Jacobian of the final block with respect to each source layer, the J-lens's definition; it is how the
+  post fitted its own J-lens baselines "with the same data and budget" as the J++ lens. The router is still fitted (fit-shard
+  buckets by it) but plays no part in a pooled lens, and no expert weights are fitted;
 - the J++ lens: the experts combined with weights fitted on the post's "fit:0" split of the readout items (fit-weights). A J++
   lens must then be scored on the held-out split only: run_all.py --fits does that.
 
@@ -139,7 +143,7 @@ def fit_shards_until_converged(m, d: Path, hf, layers, router: Path, artifacts: 
     shard_dirs = []
     for i in range(num_shards):
         done = d / f"{name}.shard{i}of{num_shards}_done"
-        cmd = ["fit-shard", *hf, *layers, "--router-path", str(router), "--lrp-mode", "rlens"]
+        cmd = ["fit-shard", *hf, *layers, "--router-path", str(router), "--lrp-mode", lrp_mode(args)]
         cmd += ["--num-prompts", str(args.max_prompts), "--num-shards", str(num_shards), "--shard-idx", str(i)]
         ran = step(f"fit_shard{i}_{name}", done, [*cmd, "--artifacts-base-dir", str(artifacts), "--checkpoint-name", name], d, timings)
         shard_dir = shard_dir_of(ran, done, d / f"fit_shard{i}_{name}.log", name, f"shard{i}of{num_shards}")
@@ -163,6 +167,11 @@ def fit_shards_until_converged(m, d: Path, hf, layers, router: Path, artifacts: 
     return shard_dirs, args.max_prompts
 
 
+def lrp_mode(args) -> str:
+    """the J++ lens and R-lens go through the LRP backward pass; a J-lens through the standard one"""
+    return "none" if args.lens == "j" else "rlens"
+
+
 def fit_model(key: str, fits_dir: Path, args) -> None:
     m = model_by_key(key)
     d = fits_dir / key
@@ -172,7 +181,8 @@ def fit_model(key: str, fits_dir: Path, args) -> None:
     hf = ["--model-key", m.key, "--hf-model-name", m.hf_name]
     layers = ["--layers", ",".join(str(L) for L in range(m.n_layers - 1))]
     how = f"until converged, at most {args.max_prompts}" if args.converge else str(args.num_prompts)
-    print(f"{key}: fitting source layers 0-{m.n_layers - 2} on {how} prompts (router on {args.router_prompts})", flush=True)
+    what = "a J-lens" if args.lens == "j" else "the J++ lens"
+    print(f"{key}: fitting {what}, source layers 0-{m.n_layers - 2}, on {how} prompts (router on {args.router_prompts})", flush=True)
 
     # fit-weights reads the correctness column: the expert weights are fitted only on items the model answers itself
     step("grade_correctness", d / "correctness.csv", ["grade-correctness", *hf, "--out", str(d / "correctness.csv")], d, timings)
@@ -182,21 +192,27 @@ def fit_model(key: str, fits_dir: Path, args) -> None:
     step("fit_router", router, ["fit-router", *hf, *layers, "--num-prompts", str(args.router_prompts), "--out", str(router)], d, timings)
 
     artifacts = d / "artifacts"
+    tag = "jfit" if args.lens == "j" else "experts"  # separate sums, logs and markers: a J-lens fit never reuses a J++ fit's shards
     if args.converge:
-        name = f"{PREFIX[key]}_experts_conv{args.max_prompts}"
+        name = f"{PREFIX[key]}_{tag}_conv{args.max_prompts}"
         shard_dirs, n_prompts = fit_shards_until_converged(m, d, hf, layers, router, artifacts, name, args, timings)
     else:
-        name = f"{PREFIX[key]}_experts_n{args.num_prompts}"
+        name = f"{PREFIX[key]}_{tag}_n{args.num_prompts}"
         done = d / f"{name}.shard_done"  # the shard writes to artifacts/<date>/<name>/shard0of1/, so a marker records that it finished
-        cmd = ["fit-shard", *hf, *layers, "--router-path", str(router), "--num-prompts", str(args.num_prompts), "--lrp-mode", "rlens"]
+        cmd = ["fit-shard", *hf, *layers, "--router-path", str(router), "--num-prompts", str(args.num_prompts), "--lrp-mode", lrp_mode(args)]
         ran = step(f"fit_shard_{name}", done, [*cmd, "--artifacts-base-dir", str(artifacts), "--checkpoint-name", name], d, timings)
         shard_dirs = [shard_dir_of(ran, done, d / f"fit_shard_{name}.log", name, "shard0of1")]
         n_prompts = args.num_prompts
 
     experts = d / f"{name}_experts.pt"
+    merge_cmd = ["merge-experts", "--checkpoint-dirs", *map(str, shard_dirs), "--checkpoint-name", name, "--out", str(experts)]
+    if args.lens == "j":
+        jlens = d / f"{PREFIX[key]}_jlens_n{n_prompts}.pt"
+        step(f"merge_{name}", experts, [*merge_cmd, "--pooled-lens-out", str(jlens)], d, timings)
+        print(f"{key}: {jlens.name}", flush=True)
+        return
     rlens = d / f"{PREFIX[key]}_rlens_n{n_prompts}.pt"
     jpp = d / f"{PREFIX[key]}_jpp_n{n_prompts}.pt"
-    merge_cmd = ["merge-experts", "--checkpoint-dirs", *map(str, shard_dirs), "--checkpoint-name", name, "--out", str(experts)]
     keep_rlens = FITTABLE[key][1]
     step(f"merge_{name}", experts, [*merge_cmd, *(["--pooled-lens-out", str(rlens)] if keep_rlens else [])], d, timings)
     weights_cmd = ["fit-weights", *hf, *layers, "--experts", str(experts), "--items", "fit:0", "--correctness-csv", correctness]
@@ -213,6 +229,7 @@ def main() -> None:
     p.add_argument("--max-prompts", type=int, default=1000, help="--converge: the most prompts, Neuronpedia's 1000 (default 1000)")
     p.add_argument("--block", type=int, default=25, help="--converge: prompts per fit-shard run (default 25)")
     p.add_argument("--stop-at-delta", type=float, default=NP_STOP_AT_DELTA, help=f"--converge: Neuronpedia's threshold (default {NP_STOP_AT_DELTA})")
+    p.add_argument("--lens", choices=["jpp", "j"], default="jpp", help="jpp: the J++ lens (and R-lens where kept); j: a plain J-lens")
     p.add_argument("--router-prompts", type=int, default=1000, help="prompts for the k-means router, the harness's default (default 1000)")
     args = p.parse_args()
     for key in args.keys:

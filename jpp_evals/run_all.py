@@ -99,11 +99,11 @@ def merged_correctness(out_dir: Path, m: Model) -> Path:
 
 
 def fitted_lenses(fits_dir: Path | None, key: str) -> list[Path]:
-    """the R-lens and J++ lens files fit_lenses.py wrote for this model, if any"""
+    """the J-lens, R-lens and J++ lens files fit_lenses.py wrote for this model, if any"""
     if fits_dir is None:
         return []
     d = fits_dir / key
-    return sorted(d.glob("*_rlens_n*.pt")) + sorted(d.glob("*_jpp_n*.pt"))
+    return sorted(d.glob("*_jlens_n*.pt")) + sorted(d.glob("*_rlens_n*.pt")) + sorted(d.glob("*_jpp_n*.pt"))
 
 
 def run_model(m: Model, out_dir: Path, prune: bool, fits_dir: Path | None = None) -> None:
@@ -119,7 +119,9 @@ def run_model(m: Model, out_dir: Path, prune: bool, fits_dir: Path | None = None
     fitted = fitted_lenses(fits_dir, m.key)
     lens_paths += [str(f) for f in fitted]
     items_spec = m.items
-    reuse_fit_grading = any("_jpp_" in f.name for f in fitted)
+    # Every fitted lens is scored on the held-out split of the fit's own grading. A J++ lens must be (its weights saw the rest); a
+    # fitted J-lens alone need not, but then its scores line up item for item with the J++ results of the same checkpoint.
+    reuse_fit_grading = bool(fitted)
     if reuse_fit_grading:
         # The J++ expert weights were fitted on the "fit:0" split, so every lens of this model is scored on the rest. The split is
         # drawn from the items the correctness column keeps, so the scoring must read the very file fit-weights read: no grading

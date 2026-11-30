@@ -106,6 +106,19 @@ its J++ lens is compared with the logit lens only. The harness's LRP rules cover
 (568 prompts), each J++ lens takes roughly 3 to 6 hours of Jacobian sums on one H200. That estimate comes from the Omni-7B fit's
 22 s per prompt, a model of similar size, and is not measured on OLMo.
 
+## Plain J-lenses from scratch
+
+```bash
+FIT=1 LENS=j jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-50pct   # each until converged, at most 1000 prompts
+```
+
+`LENS=j` (`fit_lenses.py --lens j`) fits a J-lens with the same harness, prompts, positions and convergence rule as the J++
+lenses. It uses the standard backward pass (`lrp_mode none`), and the expert sums are pooled into one average Jacobian per layer,
+which is the J-lens's definition. That is how the post fitted its own J-lens baselines. No expert weights are fitted, and the files
+are `<prefix>_jlens_n<N>.pt`. They are scored on the held-out split of the fit's own grading, like the J++ lenses, so the two line
+up item for item for each checkpoint. For the released OLMo model this gives a second J-lens beside Neuronpedia's. The 50%
+checkpoint has had none until now.
+
 ## How to read it
 
 - **Qwen3.6-27B is the check of the setup.** It is scored on the post's held-out split, with the post's own correctness column.
