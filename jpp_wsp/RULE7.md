@@ -10,7 +10,7 @@ Written 30 Nov 2026, before the run.
   prompts, with no experts and no fitted weights. `convert_np.py` rewrites it in the harness's lens format, as float32, with the
   matrices unchanged. Called npV0.
 - **The writer's prompt**: experiment 6's, with only the paragraph describing the lens changed to this one (`task_prompt7.txt`).
-- **Pods, after the user's standing instruction** (README): one RunPod network volume holds everything (created in CA-MTL-1, `z3ofr7msgo`, since EU-SE-1 offers none). A GPU pod (A40)
+- **Pods, after the user's standing instruction** (README): one RunPod network volume holds everything (see the amendment). A GPU pod
   records the 50% model's residuals once and checks the scorer against the harness. A CPU-only pod runs the writer's kernel and
   scores its practice and validation passes on CPU from those residuals. A GPU pod does the final scoring.
 - **Spending** stops at $30 of writer calls (the OpenRouter key's limit leaves about $37).
@@ -37,3 +37,10 @@ Reported without a verdict: probe-swap; the patch against experiment 6's patch (
 and how much comes from fitting to practice labels, per the writer's own account. If the converged 50% J-lens being fitted elsewhere
 (`jspace-olmo7b50-jlens-conv`) is published before this run is scored, it is also scored beside the patch, as the plain-J-lens
 target, without a verdict.
+
+## Amendment, 30 Nov, before any score of the writer's edits
+
+The volume moved to EU-NL-1 (`9i7y3gnyb7`). The first, in CA-MTL-1, was deleted: that data center had no CPU pods free, and EU-SE-1
+offers no volumes. The GPU is therefore an L40S, not an A40, for both the recording and the final scoring. The recording on the A40
+gave npV0 30.04 and the logit lens 28.38 filtered recall@10 on the held-out items, with 0 of 3,290 ranks differing from the
+harness, and it is redone on the L40S. Nothing else changes.
