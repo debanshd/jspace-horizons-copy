@@ -1,0 +1,15 @@
+{
+ "note": "experiment 11 (RULE11.md): the writer's patch, frozen before it was scored on the held-out items; the patch is jl50V0 with these edited layers",
+ "sha256": {
+  "jl50W_jlens_n950.pt": "6bc715a04ad45118386bd87ac4a540e0b1717a6969de229d3756cb6d10da62d3"
+ },
+ "edits_sha256": {
+  "lens.J.12.pt": "19741f526a05da1e93dcb3b776f84265bced865ee0e80fd44d225700439fcc6f",
+  "lens.J.16.pt": "d655b00c9fdc0277971850b50b9f4217d1268740b8b48c427cb23d696ad808ff",
+  "lens.J.20.pt": "11dbcb5060e37cc10e188b2abcb13a406ced8b0f410b8b149fcd1f197e54457e",
+  "lens.J.24.pt": "ccbe2075657aef35afc336f52ac5d92f43045589b6f09866a7a50eda7d6e9f6d",
+  "lens.J.28.pt": "3ac1fada37648a3377ab58d3d9c34565a2d9d7b8260e7db303f2f53b93cff4ef",
+  "lens.J.4.pt": "9a6a53fca683b51d180d0a4a530141e659893c2f2fff2591f6a84fdc7e873ddb",
+  "lens.J.8.pt": "5c4767b1029b39ccffc2813f343d8e14a16fab0db0bf0edd215c441ccc843d97"
+ }
+}

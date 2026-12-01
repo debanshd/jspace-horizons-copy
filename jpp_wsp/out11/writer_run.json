@@ -1,0 +1,8 @@
+{
+ "writer": "openai/gpt-6-astra",
+ "effort": "max",
+ "turns": 73,
+ "passes": 25,
+ "code_runs": 47,
+ "cost_usd": 9.74
+}

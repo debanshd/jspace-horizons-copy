@@ -1,0 +1,112 @@
+{
+ "filtered_macro_r@1": {
+  "j50W_jpp_n64": 38.25,
+  "jl50V0_jlens_n950": 16.53,
+  "jl50W_jlens_n950": 19.85,
+  "logit": 12.44,
+  "logit_100pct_run": 12.44,
+  "logit_exp8_run": 12.44,
+  "npV0_jlens": 13.63,
+  "olmo7b_jpp_n64": 27.43
+ },
+ "filtered_macro_r@10": {
+  "j50W_jpp_n64": 61.21,
+  "jl50V0_jlens_n950": 32.87,
+  "jl50W_jlens_n950": 42.55,
+  "logit": 33.03,
+  "logit_100pct_run": 33.03,
+  "logit_exp8_run": 33.03,
+  "npV0_jlens": 36.55,
+  "olmo7b_jpp_n64": 53.42
+ },
+ "full_macro_r@1": {
+  "j50W_jpp_n64": 36.95,
+  "jl50V0_jlens_n950": 15.55,
+  "jl50W_jlens_n950": 17.4,
+  "logit": 12.44,
+  "logit_100pct_run": 12.44,
+  "logit_exp8_run": 12.44,
+  "npV0_jlens": 12.25,
+  "olmo7b_jpp_n64": 24.18
+ },
+ "full_macro_r@10": {
+  "j50W_jpp_n64": 61.21,
+  "jl50V0_jlens_n950": 32.06,
+  "jl50W_jlens_n950": 41.34,
+  "logit": 32.77,
+  "logit_100pct_run": 32.77,
+  "logit_exp8_run": 32.77,
+  "npV0_jlens": 33.13,
+  "olmo7b_jpp_n64": 45.9
+ },
+ "n_items": {
+  "multihop": 17,
+  "multilingual": 29,
+  "typo": 77,
+  "association": 77,
+  "poetry": 20
+ },
+ "logit_item_agreement_100pct_run": 1.0,
+ "logit_item_agreement_exp8_run": 1.0,
+ "patch_minus_source": [
+  9.686520376175537,
+  7.0310680698611705,
+  12.39731676369607
+ ],
+ "patch_minus_target": [
+  5.99940289595461,
+  3.6639796984624606,
+  8.47744066278549
+ ],
+ "source_minus_target": [
+  -3.687117480220927,
+  -6.654836542767578,
+  -0.6000335871025553
+ ],
+ "verdict_1": "the writer's edit helps",
+ "verdict_2": "matches Neuronpedia's J-lens",
+ "patch_minus_olmo7b_jpp_n64": [
+  -10.870832345477375,
+  -16.3131637294416,
+  -5.947951406267843
+ ],
+ "patch_minus_j50W_jpp_n64": [
+  -18.660721969038406,
+  -24.155444403466706,
+  -13.087647410061198
+ ],
+ "probe_swap": [
+  {
+   "lens": "jl50V0_jlens_n950",
+   "scale": 2.0,
+   "top1_hits": 18,
+   "top1_trials": 43,
+   "top1_rate": 0.4186046511627907,
+   "top5_rate": 0.7096774193548387
+  },
+  {
+   "lens": "jl50W_jlens_n950",
+   "scale": 1.0,
+   "top1_hits": 15,
+   "top1_trials": 43,
+   "top1_rate": 0.3488372093023256,
+   "top5_rate": 0.6451612903225806
+  },
+  {
+   "lens": "logit",
+   "scale": 2.0,
+   "top1_hits": 7,
+   "top1_trials": 43,
+   "top1_rate": 0.16279069767441862,
+   "top5_rate": 0.5483870967741935
+  },
+  {
+   "lens": "npV0_jlens",
+   "scale": 1.0,
+   "top1_hits": 17,
+   "top1_trials": 43,
+   "top1_rate": 0.3953488372093023,
+   "top5_rate": 0.7096774193548387
+  }
+ ]
+}

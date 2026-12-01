@@ -1,0 +1,120 @@
+{
+ "filtered_macro_r@1": {
+  "logit": 8.89,
+  "logit_earlier_run": 8.89,
+  "olmo7b50pct_jpp_n64": 21.22,
+  "wspP1_jpp_n64": 24.43,
+  "wspP2_jpp_n64": 21.48,
+  "wspP3_jpp_n64": 17.3,
+  "wspV0_earlier_run": 17.18,
+  "wspV0_jpp_n64": 17.18,
+  "wspV1_jpp_n64": 26.62,
+  "wspV2_jpp_n64": 22.51,
+  "wspV3_jpp_n64": 17.43,
+  "wspW_jpp_n64": 29.03
+ },
+ "filtered_macro_r@10": {
+  "logit": 28.38,
+  "logit_earlier_run": 28.12,
+  "olmo7b50pct_jpp_n64": 39.53,
+  "wspP1_jpp_n64": 40.8,
+  "wspP2_jpp_n64": 42.26,
+  "wspP3_jpp_n64": 34.72,
+  "wspV0_earlier_run": 36.13,
+  "wspV0_jpp_n64": 36.13,
+  "wspV1_jpp_n64": 46.21,
+  "wspV2_jpp_n64": 49.05,
+  "wspV3_jpp_n64": 35.48,
+  "wspW_jpp_n64": 53.8
+ },
+ "full_macro_r@1": {
+  "logit": 8.63,
+  "logit_earlier_run": 8.63,
+  "olmo7b50pct_jpp_n64": 18.89,
+  "wspP1_jpp_n64": 22.87,
+  "wspP2_jpp_n64": 18.63,
+  "wspP3_jpp_n64": 16.78,
+  "wspV0_earlier_run": 16.4,
+  "wspV0_jpp_n64": 16.4,
+  "wspV1_jpp_n64": 23.12,
+  "wspV2_jpp_n64": 19.4,
+  "wspV3_jpp_n64": 16.91,
+  "wspW_jpp_n64": 28.51
+ },
+ "full_macro_r@10": {
+  "logit": 28.38,
+  "logit_earlier_run": 28.12,
+  "olmo7b50pct_jpp_n64": 38.89,
+  "wspP1_jpp_n64": 39.76,
+  "wspP2_jpp_n64": 40.58,
+  "wspP3_jpp_n64": 34.2,
+  "wspV0_earlier_run": 34.71,
+  "wspV0_jpp_n64": 34.71,
+  "wspV1_jpp_n64": 43.45,
+  "wspV2_jpp_n64": 46.98,
+  "wspV3_jpp_n64": 34.7,
+  "wspW_jpp_n64": 52.38
+ },
+ "n_items": {
+  "multihop": 12,
+  "multilingual": 13,
+  "typo": 77,
+  "association": 77,
+  "poetry": 19
+ },
+ "logit_item_agreement": 0.9949494949494949,
+ "V0_item_agreement": 1.0,
+ "patch_minus_V0": [
+  17.664703717335293,
+  10.311598489230065,
+  25.488713041344624
+ ],
+ "patch_minus_target": [
+  14.261089787405574,
+  6.47381784881784,
+  22.527358606305977
+ ],
+ "verdict_1": "the writer's edit helps",
+ "verdict_2": "matches the fitted lens",
+ "patch_minus_wspV1_jpp_n64": [
+  7.5811031074188975,
+  -0.2698135198135229,
+  15.715587044534413
+ ],
+ "patch_minus_wspV2_jpp_n64": [
+  4.743940270256054,
+  -2.5808270676691683,
+  12.278813291971195
+ ],
+ "patch_minus_wspP1_jpp_n64": [
+  12.999369052000631,
+  6.172669435827336,
+  20.596563524195073
+ ],
+ "probe_swap": [
+  {
+   "lens": "logit",
+   "scale": 2.0,
+   "top1_hits": 4,
+   "top1_trials": 43,
+   "top1_rate": 0.09302325581395349,
+   "top5_rate": 0.5454545454545454
+  },
+  {
+   "lens": "wspV0_jpp_n64",
+   "scale": 1.0,
+   "top1_hits": 22,
+   "top1_trials": 43,
+   "top1_rate": 0.5116279069767442,
+   "top5_rate": 0.696969696969697
+  },
+  {
+   "lens": "wspW_jpp_n64",
+   "scale": 1.0,
+   "top1_hits": 23,
+   "top1_trials": 43,
+   "top1_rate": 0.5348837209302325,
+   "top5_rate": 0.7878787878787878
+  }
+ ]
+}

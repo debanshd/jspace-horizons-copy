@@ -1,0 +1,45 @@
+{
+  "git_hash": "d7efc0de372e20589e899188c0cfe8434acc63ec",
+  "timestamp": "2026-11-30T00:44:48+00:00",
+  "library_version": "0.1.0",
+  "stage": "probe-swap",
+  "args": {
+    "stage": "probe-swap",
+    "hf_model_name": "allenai/Olmo-3-1025-7B",
+    "device_map": null,
+    "attn_implementation": "sdpa",
+    "experts_implementation": null,
+    "dequantize_fp8": false,
+    "layers": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28
+    ],
+    "lens": [
+      "/workspace/wsp/lenses/jvL0.pt",
+      "/workspace/wsp/lenses/jvL1.pt",
+      "/workspace/wsp/lenses/jvL2.pt",
+      "/workspace/wsp/lenses/jvL3.pt",
+      "/workspace/wsp/lenses/jvL4.pt",
+      "/workspace/wsp/lenses/jvL5.pt",
+      "/workspace/wsp/lenses/jvR1.pt",
+      "/workspace/wsp/lenses/jvR2.pt",
+      "/workspace/wsp/lenses/jvR3.pt",
+      "logit"
+    ],
+    "scales": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "max_seq_len": 512,
+    "out": "/workspace/wsp/out/olmo-3-7b-50pct/probe_swap.parquet"
+  },
+  "success_path": "/workspace/wsp/out/olmo-3-7b-50pct/probe_swap_success.csv",
+  "best_scale_path": "/workspace/wsp/out/olmo-3-7b-50pct/probe_swap_best_scale.csv"
+}
