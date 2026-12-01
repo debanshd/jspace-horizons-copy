@@ -204,3 +204,35 @@ The writer's account (`out8/transcript.jsonl`, `writer_notes.md`):
 
 As in experiments 6 and 7, the large gain comes from fitting to the eval's labels on the target model. The patch outscores the lens
 fitted on that model because it is tuned to these five tasks, not because it is a better lens in general.
+
+# Experiment 11: the writer recipe from the converged 50% J-lens to the released model (1 Dec 2026, CPU writer, L40S evals, `out11/`)
+
+The writer worked for 73 turns (25 forward passes, 47 Python runs), at $9.74 of writer calls plus about $2 of pods. It had both
+checkpoints' weights and the 50% J-lens, never the target. An audit of its 110 kB of code found no internet access, no target lens
+and no gradients. The rebuilt patch matched its frozen sha256. On the released model's 220 held-out items, the logit lens agrees with
+the 100% fit's run and with experiment 8's run on every item.
+
+| lens, on the released model | filtered r@10 | filtered r@1 | full r@10 | probe-swap top-1 |
+|---|---|---|---|---|
+| logit | 33.0 | 12.4 | 32.8 | 7/43 |
+| jl50: the 50% J-lens as is | 32.9 | 16.5 | 32.1 | 18/43 |
+| Neuronpedia's J-lens, the target (this run, float32) | 36.6 | 13.6 | 33.1 | 17/43 |
+| **jl50W: the writer's patch** | **42.6** | 19.9 | 41.3 | 15/43 |
+| for reference: the n64 J++ lens / experiment 8's patch | 53.4 / 61.2 | 27.4 / 38.3 | | |
+
+Neuronpedia's lens reads 36.6 here, against 37.6 in the 100% fit's run. The matrices are the same, but that run loaded them in float16.
+
+`verdicts11.json`:
+- jl50W − jl50 = +9.7 [7.0, 12.4]: **the writer's edit helps**.
+- jl50W − Neuronpedia's J-lens = +6.0 [3.7, 8.5]: **matches the target**, and is above it with the interval clear of 0.
+- Unedited, the 50% J-lens is 3.7 points below the target [−6.7, −0.6].
+- Without a verdict: probe-swap drops slightly, from 18 to 15 of 43, and the patch stays far below the J++ lenses (−10.9 against
+  n64).
+
+Unlike experiments 6 to 8, the writer reports that no intermediate-word labels went into its final matrices. Its edit is:
+- an output map between the two checkpoints' final FFN output weights, derived from the weights;
+- a rank-one offset correction;
+- a regularized correction to residual variation, calibrated on 100 practice residuals with no targets.
+
+The gain therefore stays modest, +9.7 against +15 to +19 in the label-fitted runs. It is the closest of these runs to deriving the
+100% lens from the 50% one through the weights.
