@@ -91,6 +91,8 @@ FIT=1 FIT_PROMPTS=64 jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-pretrain-end olmo-
 
 This fits a J++ lens only, with no R-lens, for two checkpoints of the official `allenai/Olmo-3-1025-7B`:
 - **100%** is the released model (`main`).
+- **Think** is `allenai/Olmo-3-7B-Think` (`d97e442`), the final model of the Think post-training line (SFT, DPO, RL), after
+  100%. Its sampled weights are 24% from the base, nearly all from SFT.
 - **75%** is `stage1-step1087000`: 4.56T of the 6.08T tokens, at step 4.56 / 5.93 × 1,413,814 ≈ 1,087,182.
 - **50%** is `stage1-step725000`. The model card gives the stages as 5.93T tokens of pretraining, 100B of mid-training and 50B of
   long context, so half of the 6.08T falls in pretraining near step 724,788. That count assumes the batch size stayed constant
@@ -110,7 +112,7 @@ its J++ lens is compared with the logit lens only. The harness's LRP rules cover
 ## Plain J-lenses from scratch
 
 ```bash
-FIT=1 LENS=j jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-75pct olmo-3-7b-50pct   # each until converged, at most 1000 prompts
+FIT=1 LENS=j jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-think olmo-3-7b-75pct olmo-3-7b-50pct   # each until converged, at most 1000 prompts
 ```
 
 `LENS=j` (`fit_lenses.py --lens j`) fits a J-lens with the same harness, prompts, positions and convergence rule as the J++

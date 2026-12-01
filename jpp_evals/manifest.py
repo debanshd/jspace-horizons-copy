@@ -169,6 +169,17 @@ MODELS: tuple[Model, ...] = (
         lenses=(),  # no published lens for an intermediate checkpoint
         default=False,
     ),
+    # OLMo 3 7B Think, the final model of the Think post-training line (SFT, then DPO, then RL), built on the released base model:
+    # a separate repo, after 100%. Sampled weights move 24% from the base in SFT and only 0.07-0.15% in each of DPO and RL, so this
+    # one model stands for the whole line. It keeps the base's YaRN rope scaling (factor 8).
+    Model(
+        key="olmo-3-7b-think",
+        hf_name="allenai/Olmo-3-7B-Think",
+        revision="d97e442d7cc678210054dbcc9b440894d62c89a4",  # main
+        n_layers=32,
+        lenses=(),  # no published lens
+        default=False,
+    ),
     Model(
         key="qwen3.6-27b",
         hf_name="Qwen/Qwen3.6-27B",
