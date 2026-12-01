@@ -124,7 +124,8 @@ MODELS: tuple[Model, ...] = (
     # OLMo 3 7B at 100% and 50% of its training, for J++ lenses (fit_lenses.py). The base model was trained in three stages: 5.93T
     # tokens of pretraining (stage1-step0 to step1413814), 100B of mid-training, 50B of long context (the model card), 6.08T in all.
     # 100% is the released model (main); 50%, 3.04T tokens, falls in pretraining at step 3.04 / 5.93 * 1413814 = 724788, and the
-    # nearest checkpoint is stage1-step725000 (checkpoints are every 1000 steps; 4.19M tokens a step on average).
+    # nearest checkpoint is stage1-step725000 (checkpoints are every 1000 steps; 4.19M tokens a step on average). 75%, 4.56T tokens,
+    # falls at step 4.56 / 5.93 * 1413814 = 1087182: stage1-step1087000.
     Model(
         key="olmo-3-7b",
         hf_name="allenai/Olmo-3-1025-7B",
@@ -158,6 +159,14 @@ MODELS: tuple[Model, ...] = (
         revision="6bfdeb0b7d9e0cf0e076529031b7576d0dab67c3",  # stage1-step725000
         n_layers=32,
         lenses=(),  # no published lens for an intermediate checkpoint: its J++ lens is scored against the logit lens only
+        default=False,
+    ),
+    Model(
+        key="olmo-3-7b-75pct",
+        hf_name="allenai/Olmo-3-1025-7B",
+        revision="f122532bd5ed74ccf4a5d5c5025a3cfe55934741",  # stage1-step1087000
+        n_layers=32,
+        lenses=(),  # no published lens for an intermediate checkpoint
         default=False,
     ),
     Model(
