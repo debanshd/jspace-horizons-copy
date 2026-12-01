@@ -1,0 +1,3 @@
+lens,scale,top1_hits,top1_trials,top1_rate,top5_hits,top5_trials,top5_rate
+logit,4.0,4,39,0.10256410256410256,16,32,0.5
+olmo7bthink_jpp_n625,2.0,13,39,0.3333333333333333,22,32,0.6875
