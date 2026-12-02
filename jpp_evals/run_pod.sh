@@ -3,6 +3,9 @@
 #
 #   jpp_evals/run_pod.sh                      # the default models (manifest.py keys)
 #   jpp_evals/run_pod.sh qwen2.5-omni-3b      # some of them, by key (manifest.py all-keys lists them)
+#   FIT=1 jpp_evals/run_pod.sh                       # R-lens and J++ for Qwen2.5-Omni-7B
+#   FIT=1 jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-pretrain-end olmo-3-7b-75pct olmo-3-7b-50pct   # J++ only: OLMo 3 7B released,
+#                                                       end of pretraining, 75%, 50%
 #
 # Run from this repository's root. WORK (default /workspace/jpp) holds the checkout, the Hugging Face cache and the outputs;
 # PRUNE=0 keeps every model in the cache (by default each is deleted once its evals are done, to fit a 200 GB volume).
@@ -41,6 +44,8 @@ if [ "${FIT:-0}" = 1 ]; then
   if [ ${#KEYS[@]} -eq 0 ]; then KEYS=(qwen2.5-omni-7b); fi
   FIT_ARGS=(--converge)
   if [ -n "${FIT_PROMPTS:-}" ]; then FIT_ARGS=(--num-prompts "$FIT_PROMPTS"); fi
+  # LENS=j fits a plain J-lens from scratch instead (the standard backward pass, pooled), e.g. for OLMo at 100% and 50%
+  if [ "${LENS:-jpp}" = j ]; then FIT_ARGS+=(--lens j); fi
   uv run python "$HERE/fit_lenses.py" --fits "$WORK/fits" "${FIT_ARGS[@]}" "${KEYS[@]}" 2>&1 | tee -a "$WORK/fit_lenses.log"
   uv run python "$HERE/run_all.py" --out "$WORK/out_fits" --fits "$WORK/fits" "${PRUNE_FLAG[@]}" "${KEYS[@]}" 2>&1 | tee -a "$WORK/run_all.log"
   # The tables, logs and expert weights; the lens files (1.4 GB each) stay in $WORK/fits.

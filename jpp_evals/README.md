@@ -82,6 +82,48 @@ The harness's LRP surgery picks its rules by class name. `run_cli.register_omni_
 `Qwen2_5OmniRMSNorm`, whose forward is the same as `Qwen2RMSNorm`'s, and skips the thinker's `visual` tower. Qwen3-Omni-30B's MoE
 thinker is not registered, so it cannot be fitted here.
 
+## J++ lenses for OLMo 3 7B at 100% and 50% of training
+
+```bash
+FIT=1 jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-pretrain-end olmo-3-7b-75pct olmo-3-7b-50pct   # each until converged, at most 1000 prompts
+FIT=1 FIT_PROMPTS=64 jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-pretrain-end olmo-3-7b-75pct olmo-3-7b-50pct   # a fixed 64 each
+```
+
+This fits a J++ lens only, with no R-lens, for two checkpoints of the official `allenai/Olmo-3-1025-7B`:
+- **100%** is the released model (`main`).
+- **End of mid-training** is `stage2-step47684` (`c3c800d`), the last step of stage 2, before long context. It has no YaRN
+  rope scaling, and the released model's sampled weights are 33% away from it.
+- **Think** is `allenai/Olmo-3-7B-Think` (`d97e442`), the final model of the Think post-training line (SFT, DPO, RL), after
+  100%. Its sampled weights are 24% from the base, nearly all from SFT.
+- **75%** is `stage1-step1087000`: 4.56T of the 6.08T tokens, at step 4.56 / 5.93 × 1,413,814 ≈ 1,087,182.
+- **50%** is `stage1-step725000`. The model card gives the stages as 5.93T tokens of pretraining, 100B of mid-training and 50B of
+  long context, so half of the 6.08T falls in pretraining near step 724,788. That count assumes the batch size stayed constant
+  through pretraining, at about 4.19M tokens a step.
+
+A third checkpoint, the end of pretraining (`stage1-step1413814`), makes the comparison by training amount clean. The released
+model adds mid-training, the long-context stage and YaRN rope scaling (factor 8, from 8192 positions), which neither pretraining
+checkpoint has. So 50% against end-of-pretraining isolates pretraining tokens (3.04T vs 5.93T), and end-of-pretraining against
+100% shows what the later stages change.
+
+Each checkpoint gets its own correctness grading, since the two answer differently, and is scored on its held-out split. The 100%
+model also gets Neuronpedia's J-lens as a baseline, which converged at 568 prompts. No lens is published for the 50% checkpoint, so
+its J++ lens is compared with the logit lens only. The harness's LRP rules cover OLMo 3 natively: the post fitted Olmo 3 32B. Fitted until converged, like Neuronpedia's J-lens
+(568 prompts), each J++ lens takes roughly 3 to 6 hours of Jacobian sums on one H200. That estimate comes from the Omni-7B fit's
+22 s per prompt, a model of similar size, and is not measured on OLMo.
+
+## Plain J-lenses from scratch
+
+```bash
+FIT=1 LENS=j jpp_evals/run_pod.sh olmo-3-7b olmo-3-7b-think olmo-3-7b-midtrain-end olmo-3-7b-75pct olmo-3-7b-50pct   # each until converged, at most 1000 prompts
+```
+
+`LENS=j` (`fit_lenses.py --lens j`) fits a J-lens with the same harness, prompts, positions and convergence rule as the J++
+lenses. It uses the standard backward pass (`lrp_mode none`), and the expert sums are pooled into one average Jacobian per layer,
+which is the J-lens's definition. That is how the post fitted its own J-lens baselines. No expert weights are fitted, and the files
+are `<prefix>_jlens_n<N>.pt`. They are scored on the held-out split of the fit's own grading, like the J++ lenses, so the two line
+up item for item for each checkpoint. For the released OLMo model this gives a second J-lens beside Neuronpedia's. The 50%
+checkpoint has had none until now.
+
 ## How to read it
 
 - **Qwen3.6-27B is the check of the setup.** It is scored on the post's held-out split, with the post's own correctness column.
