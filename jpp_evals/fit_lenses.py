@@ -62,6 +62,7 @@ FITTABLE = {
     "olmo-3-7b": ("olmo7b", False),
     "olmo-3-7b-pretrain-end": ("olmo7bs1end", False),
     "olmo-3-7b-think": ("olmo7bthink", False),
+    "olmo-3-7b-midtrain-end": ("olmo7bmidend", False),
     "olmo-3-7b-75pct": ("olmo7b75pct", False),
     "olmo-3-7b-50pct": ("olmo7b50pct", False),
 }

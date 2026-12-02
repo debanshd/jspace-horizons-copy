@@ -169,6 +169,17 @@ MODELS: tuple[Model, ...] = (
         lenses=(),  # no published lens for an intermediate checkpoint
         default=False,
     ),
+    # The end of mid-training: stage2-step47684 (c3c800d), the last step of the 100B-token stage 2, before the 50B long-context stage.
+    # Not the three stage2-step47684-mix-*-from-2T-ckpt branches, which are side experiments started from the 2T checkpoint. It has
+    # no YaRN rope scaling (8192 positions); the released model's sampled weights are 33% away from it.
+    Model(
+        key="olmo-3-7b-midtrain-end",
+        hf_name="allenai/Olmo-3-1025-7B",
+        revision="c3c800dc900f3fecc112e8cd6b2a13edabc096e1",  # stage2-step47684
+        n_layers=32,
+        lenses=(),  # no published lens for an intermediate checkpoint
+        default=False,
+    ),
     # OLMo 3 7B Think, the final model of the Think post-training line (SFT, then DPO, then RL), built on the released base model:
     # a separate repo, after 100%. Sampled weights move 24% from the base in SFT and only 0.07-0.15% in each of DPO and RL, so this
     # one model stands for the whole line. It keeps the base's YaRN rope scaling (factor 8).
